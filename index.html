@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* ===== Base ===== */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0f0b1f;
+    color: #e6e1ff;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+/* ===== Header + Navbar ===== */
+header {
+    background-color: #1a1240;
+    padding: 110px 20px 40px;
+    text-align: center;
+}
+
+header h1,
+header p {
+    color: #e9d5ff;
+}
+
+.navbar {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background-color: #241a52;
+    border-radius: 40px;
+    padding: 8px 14px;
+    box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35);
+    width: max-content;
+    max-width: 95%;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar li {
+    text-align: center;
+}
+
+.navbar a {
+    display: block;
+    text-decoration: none;
+    color: #e6e1ff;
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: 0.4s ease;
+}
+
+.navbar a:hover {
+    background-color: #7c3aed;
+    color: #ffffff;
+    transform: translateY(-4px);
+    box-shadow: 0 0 12px #a855f7, 0 0 28px rgba(168, 85, 247, 0.7);
+}
+
+/* ===== Layout ===== */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.container {
+    background-color: #1a1433;
+    margin: 25px 0;
+    padding: 30px;
+    border-radius: 30px;
+    border: 2px solid #4c3a8f;
+    color: #e6e1ff;
+    scroll-margin-top: 90px;
+}
+
+.container h2,
+.container h3,
+.container h4 {
+    margin-bottom: 8px;
+    color: #f0e6ff;
+}
+
+.container ul {
+    margin: 8px 0 20px 25px;
+}
+
+.about-me {
+    margin-bottom: 20px;
+}
+
+a {
+    color: #22d3ee;
+}
+
+/* ===== Image "display" frame (all images) ===== */
+img {
+    display: block;
+    width: 260px;
+    height: 180px;
+    object-fit: contain;
+    padding: 10px;
+    background: linear-gradient(145deg, #2a2060, #150f33);
+    border: 6px solid #2f2470;
+    border-radius: 16px;
+    outline: 2px solid #7c3aed;
+    outline-offset: 4px;
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, outline-color 0.5s ease;
+}
+
+img:hover {
+    transform: translateY(-6px) rotate(-1.5deg) scale(1.03);
+    outline-color: #22d3ee;
+    box-shadow:
+        0 0 16px #a855f7,
+        0 0 36px rgba(168, 85, 247, 0.7),
+        0 0 60px rgba(34, 211, 238, 0.45);
+}
+
+/* Photos and screenshots fill the frame */
+.about-me img,
+.project-art img {
+    object-fit: cover;
+    padding: 0;
+}
+
+/* About me photo: bigger, left-aligned like a portrait on display */
+.about-me img {
+    width: 260px;
+    height: 320px;
+    margin-top: 12px;
+}
+
+/* ===== Human-style cards (skills, projects, contact) ===== */
+.my-skills,
+.project-art,
+.socmed {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-auto-flow: dense;
+    column-gap: 28px;
+    row-gap: 4px;
+    align-items: center;
+    text-align: left;
+    background: linear-gradient(135deg, #1c1540, #120d28);
+    border-radius: 24px;
+    border: 1px solid #3b2d78;
+    border-left: 6px solid #a855f7;
+    padding: 22px 26px;
+    margin: 18px 0;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-left-color 0.4s ease;
+}
+
+.my-skills:hover,
+.project-art:hover,
+.socmed:hover {
+    transform: translateY(-4px);
+    border-left-color: #22d3ee;
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+}
+
+/* Heading row spans the card (e.g. "Hard Skills :") */
+.my-skills > h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+}
+
+.my-skills > img,
+.project-art > img,
+.socmed > img {
+    grid-column: 1;
+    grid-row: span 2;
+}
+
+.my-skills > h3,
+.my-skills > p,
+.project-art > h3,
+.project-art > p,
+.socmed > h3,
+.socmed > p {
+    grid-column: 2;
+}
+
+.my-skills > h3,
+.project-art > h3,
+.socmed > h3 {
+    font-size: 1.3rem;
+    align-self: end;
+}
+
+.my-skills > p,
+.project-art > p,
+.socmed > p {
+    align-self: start;
+    color: #cfc7f5;
+}
+
+/* Projects: flip every second card so it feels like a gallery wall */
+.project-art:nth-of-type(even) {
+    grid-template-columns: 1fr 260px;
+    border-left: 1px solid #3b2d78;
+    border-right: 6px solid #a855f7;
+}
+
+.project-art:nth-of-type(even):hover {
+    border-left-color: #3b2d78;
+    border-right-color: #22d3ee;
+}
+
+.project-art:nth-of-type(even) > img {
+    grid-column: 2;
+}
+
+.project-art:nth-of-type(even) > h3,
+.project-art:nth-of-type(even) > p {
+    grid-column: 1;
+}
+
+/* Contact icons: small, compact cards */
+.socmed {
+    grid-template-columns: 90px 1fr;
+    column-gap: 20px;
+    padding: 16px 22px;
+}
+
+.socmed img {
+    width: 75px;
+    height: 75px;
+    padding: 8px;
+    border-width: 4px;
+    outline-offset: 3px;
+}
+
+#contact article {
+    margin-bottom: 18px;
+}
+
+.socmed a {
+    text-decoration: none;
+    transition: 0.4s ease;
+}
+
+.socmed a:hover {
+    color: #f0abfc;
+    text-shadow: 0 0 10px #d946ef, 0 0 22px rgba(217, 70, 239, 0.7);
+}
+
+.project-art a {
+    text-decoration: none;
+    transition: 0.4s ease;
+}
+
+.project-art a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px #22d3ee, 0 0 22px rgba(34, 211, 238, 0.7);
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: #1a1240;
+    color: #e9d5ff;
+    padding: 25px;
+    text-align: center;
+}
+
+footer a {
+    font-size: 5px;
+    text-decoration: none;
+    transition: 0.4s ease;
+    color: #22d3ee;
+}
+
+footer a:hover {
+    color: #f0abfc;
+    transform: translateY(-5px);
+    text-shadow: 0 0 10px #d946ef, 0 0 22px rgba(217, 70, 239, 0.7);
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+    .my-skills,
+    .project-art,
+    .project-art:nth-of-type(even),
+    .socmed {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        border-left: 6px solid #a855f7;
+        border-right: 1px solid #3b2d78;
+    }
+
+    .my-skills > img,
+    .project-art > img,
+    .project-art:nth-of-type(even) > img,
+    .socmed > img,
+    .my-skills > h3,
+    .my-skills > p,
+    .project-art > h3,
+    .project-art > p,
+    .project-art:nth-of-type(even) > h3,
+    .project-art:nth-of-type(even) > p,
+    .socmed > h3,
+    .socmed > p {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .my-skills > h3,
+    .project-art > h3,
+    .socmed > h3 {
+        margin-top: 14px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to my Portfolio!</h1>
+        <p>Arafa Malique Rihardian's Portfolio.</p>
+        <nav class="navbar" id="home">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                 <li><a href="#about">About</a></li>
+                  <li><a href="#projects">Projects</a></li>
+                   <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container" id="about">
+            <article class="about-me">
+                <h2>About Me</h2>
+                <p>Hi there, im a student in SMK Wikrama Bogor that's currently taking the Software Development Major.</p>
+                <img src="images/me.jpeg">
+            </article>
+            <br>
+            <article class="about-me">
+                <h2>My Skills</h2>
+                <p>These are the skills i've obtained througout my journey of learning in Software Development :</p>
+                <p><b>Soft Skills :</b></p>
+                <ul>
+                    <li>Communication</li>
+                    <li>Problem-Solving</li>
+                    <li>Efficient</li>
+                </ul>
+            </article>
+
+            <article class="my-skills">
+                <h2>Hard Skills :</h2>
+                <h3>HTML</h3>
+                <img src="images/HTML-LOGO.png">
+                <p>Of course, everybody knows about this. The foundation of almost all websites today.</p>
+            </article>
+
+             <article class="my-skills">
+                <h3>CSS</h3>
+                <img src="images/CSS-LOGO.png">
+                <p>
+                    This one here too, if HTML is the bone, then this is the skin. I (and every programmer) use this for 
+                    styling our websites so it looks good to see and easy to use.
+                </p>
+            </article>
+
+             <article class="my-skills">
+                <h3>JavaScript</h3>
+                <img src="images/JS-LOGO.png">
+                <p>Now this.. HTML is the bone, CSS is the skin, this one here, JS is THE muscle AND brain, can you imagine a website
+                    without function? just looks? that's a website without JS, with JS, we can add some functionality so the web works
+                    and runs smoothly just like how brain and muscles move our body. okay im sorry i'll stop yapping *cries* *cries*
+                </p>
+            </article>
+
+             <article class="my-skills">
+                <h3>GitHub</h3>
+                <img src="images/github logo.png">
+                <p>
+                    Have you ever wondered a social media for programmers like us? well here it is, GitHub!
+                    it is mainly used to give each others code from their repository use, whether it's a web code, app code,
+                     or even useful extensions for your laptop.
+                </p>
+            </article>
+
+             <article class="my-skills">
+                <h3>Python</h3>
+                <img src="images/PY-LOGO.png">
+                <p>Basically like JavaScript but easier for beginners.</p>
+            </article>
+        </div>
+
+        <div class="container" id="projects">
+            <h2>My Projects</h2>
+            <p>This here are my projects, just see it for yourself.</p>
+
+            <article class="project-art">
+                <h3>Inquiry Web</h3>
+                <img src="images/inkuiri.png">
+                <p>So uhhh here's a project of mine, <a target="_blank" href="https://web-inkuiri.vercel.app/">Click Here</a> to see the code.</p>
+            </article>
+
+             <article class="project-art">
+                <h3>Lab Biodiesel</h3>
+                <img src="images/labmaya.png">
+                <p>Another one.. mainly Claude AI did this. haha.. anyways, <a href="https://biodiesel-kelompok-11.vercel.app/" target="_blank">Click Here</a> to see the code too i guess.</p>
+            </article>
+
+             <article class="project-art">
+                <h3>Python Galaxy Simulation</h3>
+                <img src="images/galaxy python.png">
+                <p>Ahh finally, one where it isn't AI. Anyways, this is Python Sim, you need to copy the code
+                    from my Repo and run it on your own device. <a href="https://github.com/MRRihardian05/Python-Project.git" target="_blank">Click Here</a> to see the code.</p>
+            </article>
+        </div>
+
+        <div class="container" id="contact">
+            <article class="socmed">
+                <h3>GitHub</h3>
+                <img src="images/github logo.png">
+                <p>Yeaaaah here's my GitHub boii <a href="https://github.com/MRRihardian05?tab=repositories" target="_blank">Click NOW</a></p>
+            </article>
+
+             <article class="socmed">
+                <h3>Discord</h3>
+                <img src="images/discord logo.png">
+                <p>I promise i ain't a Discord Mod cuhhh, anyways <a href="https://discordapp.com/users/1376699125105561682" target="_blank">Click NOW</a></p>
+            </article>
+
+            <article class="socmed">
+                <h3>TikTok</h3>
+                <img src="images/tiktok logo.jpg">
+                <p>Yup, TikTok. (PLSSS FOLLOW PLSSSS) <a href="tiktok.com/@mr_rhrdn05" target="_blank">Click here :3</a></p>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <h1>It ends here i guess.</h1>
+        <p>This has been a Mr. Rihardian Productions 2026<sup>TM</sup></p>
+        <p>Note : Saya menggunakan Claude AI hanya untuk beberapa bagian di CSS nya untuk menambah fitur yang lebih Interaktif, selebihnya saya kerjakan sendiri.</p>
+         <a href="https://color-changer-six-neon.vercel.app/" target="_blank">SUPER SECRETT LINK!!! DON'T CLICK!!</a>
+    </footer>
+</body>
+</html>
